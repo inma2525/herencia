@@ -1,63 +1,49 @@
 <?php
     class Persona {
-        //estado
+        // estado
         public $dni;
         protected $nombre;
         protected $apellidos;
         protected $telefono;
         protected $edad;
-        
-        private $email;
+        protected $email;
 
-        //comportamiento
-
-
-        public function __construct($dni,$nombre,$apellidos,$edad,$telefono="",$email="")
+        // comportamiento
+        public function __construct($dni, $nombre, $apellidos, $edad, 
+                    $telefono="", $email="")
         {
-
             $this->dni=$dni;
             $this->nombre=$nombre;
             $this->apellidos=$apellidos;
-            $this->telefono=$telefono;
             $this->edad=$edad;
-            
-
+            $this->telefono=$telefono;
+            $this->email=$email;
         }
 
-       /* public function esMayorDeEdad()
-        {
-            if ($this->edad>=18){
-
+    /*    public function esMayorDeEdad() {
+            if ($this->edad>=18) {
                 return true;
-            }else {
+            } else {
                 return false;
             }
-
         }*/
-        
-        //las dos formas son iguales
-            public function esMayorDeEdad(){
-                return $this->edad>=18;
-            }
 
+        // equivalente al anterior
+        public function esMayorDeEdad() {
+            return $this->edad>=18;
+        }
 
-        
-
-            public function __toString()
-            {
-
-                return <<< END
-                <tr>
-                    <td> {$this->dni}  </td> 
-                     <td> {$this->nombre}  </td> 
-                     <td> {$this->apellidos}  </td> 
-                     <td> {$this->telefono}  </td>  
-                     <td> {$this->edad}  </td> 
-                     <td> {$this->email}  </td> 
-                 </tr>
-                END
-            }
-
+        public function __toString()
+        {
+            return <<<END
+                    <td> {$this->dni} </td>
+                    <td> {$this->nombre} </td>
+                    <td> {$this->apellidos} </td>
+                    <td> {$this->telefono} </td>
+                    <td> {$this->edad} </td>
+                    <td> {$this->email} </td>
+            END;
+        }
 
         // getters y setters
 
@@ -150,4 +136,23 @@
 
                 return $this;
         }
+
+        /**
+         * Get the value of email
+         */
+        public function getEmail()
+        {
+                return $this->email;
+        }
+
+        /**
+         * Set the value of email
+         */
+        public function setEmail($email): self
+        {
+                $this->email = $email;
+
+                return $this;
+        }
     }
+?>
